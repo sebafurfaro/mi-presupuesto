@@ -1,65 +1,101 @@
-import Image from "next/image";
+import Link from "next/link";
+import { AppShell } from "@/components/app-shell";
+import { IconChart, IconLayers, IconPiggy, IconWallet } from "@/components/icons";
+
+const pillars = [
+  {
+    icon: IconWallet,
+    title: "Ingresos y egresos",
+    text: "Carga manual simple para ordenar el flujo del mes desde el primer día.",
+  },
+  {
+    icon: IconPiggy,
+    title: "Ahorro y metas",
+    text: "Objetivos visuales para fondo de emergencia, viajes y compras importantes.",
+  },
+  {
+    icon: IconChart,
+    title: "Analítica clara",
+    text: "KPIs base, comparativas y lectura rápida del saldo disponible.",
+  },
+  {
+    icon: IconLayers,
+    title: "Escala futura",
+    text: "La arquitectura queda lista para multi-perfil, inversiones y reportes.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <AppShell
+      title="Gaste"
+      eyebrow="Plataforma financiera"
+      description="Una base clara para controlar hogares, luego comercios y después empresas o freelancers."
+      ctaHref="/demo"
+      ctaLabel="Ver demo"
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="panel rounded-[28px] p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-foreground-muted">
+              MVP hogar listo para crecer
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              Controlá ingresos, gastos, metas y deudas desde una sola base financiera.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-foreground-soft sm:text-lg">
+              El primer corte del producto ya deja montado el dashboard, las pantallas de auth y la estructura
+              para multi-moneda, ahorro, analítica y colaboración.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+              >
+                Abrir demo
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold transition hover:border-primary hover:text-primary"
+              >
+                Iniciar sesión
+              </Link>
+            </div>
+          </div>
+
+          <aside className="panel rounded-[28px] p-6 sm:p-8">
+            <p className="text-sm font-medium text-foreground-muted">Estado de la base</p>
+            <div className="mt-4 space-y-3">
+              {[
+                "Auth y roles preparados",
+                "Dashboard con KPIs base",
+                "Alta manual de movimientos",
+                "Ahorro, deuda y colaboración",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-border bg-surface-muted px-4 py-4 text-sm font-medium"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </aside>
+        </section>
+
+        <section className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {pillars.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="panel rounded-[28px] p-5">
+              <div className="flex size-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+                <Icon className="size-5" />
+              </div>
+              <h2 className="mt-5 text-lg font-semibold">{title}</h2>
+              <p className="mt-2 text-sm leading-6 text-foreground-soft">{text}</p>
+            </article>
+          ))}
+        </section>
+      </div>
+    </AppShell>
   );
 }
